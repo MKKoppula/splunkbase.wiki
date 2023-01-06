@@ -1,0 +1,6 @@
+This page is only designed for Windows servers  2012, 2012 R2, 2016, 2019, 2022.
+Copy and paste the following into the command line of your entity
+This script must be run by user with administrator privileges, and it should also have the following dependencies available on the entity:
+powershell
+Internet access
+> $env:SPLUNK_DEPLOYMENT_URL="xyz.emrsn.org"; $env:SPLUNK_HOME="C:\Program Files\SplunkUniversalForwarder"; $web=New-Object Net.WebClient; $path=Convert-Path .; [System.Net.ServicePointManager]::ServerCertificateValidationCallback={$true}; [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12 ; $files="emr_install_uf.ps1","emr_install_uf_script.ps1"; Foreach($file in $files) { $web.DownloadFile("[https://1:8000/static/app/Splunk_UF_agent/windows_scripts/$file](https://0.0.0.1:8000/static/app/Splunk_UF_agent/windows_scripts/$file)",$path+"\$file")}; [System.Net.ServicePointManager]::ServerCertificateValidationCallback = $null; if ($?) { .\emr_install_uf.ps1 }
